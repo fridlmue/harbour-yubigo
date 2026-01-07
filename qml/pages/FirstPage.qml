@@ -209,57 +209,6 @@ Page {
                 }
             }
 
-            Python {
-               id: python
-               Component.onCompleted: {
-                   addImportPath(Qt.resolvedUrl('.'));
-
-                   setHandler('keys', function(val) {
-                       keys = JSON.parse(val);
-                       keysList.clear();
-                       for (var s_key in keys) {
-                           keysList.append({'cred': keys[s_key]['cred'], 'code': keys[s_key]['code']})
-                       }
-                       refresh_timer.start()
-                       refresh_issued = false
-                   });
-
-                   setHandler('no_key', function(val) {
-                       headerRow.refresh_timer.stop()
-                   });
-
-                   setHandler('del:key_not_found', function(val) {
-                       console.log("del:key_not_found")
-                   });
-
-                   setHandler('del:succ', function(val) {
-                       console.log("del:succ")
-                   });
-
-                   setHandler('del:not_unique', function(val) {
-                       console.log("del:not_unique")
-                   });
-
-                   importModule('ykcon', function () {});
-                }
-
-
-               function getKeys() {
-                   call('ykcon.ykcon.getKeys', [], function() {});
-               }
-
-               onError: {
-                   // when an exception is raised, this error handler will be called
-                   console.log('python error: ' + traceback);
-               }
-
-               onReceived: {
-                   // asychronous messages from Python arrive here
-                   // in Python, this can be accomplished via pyotherside.send()
-                   console.log('got message from python: ' + data);
-               }
-            }
-
         }
         VerticalScrollDecorator {}
 
@@ -281,6 +230,7 @@ Page {
 
                setHandler('no_key', function(val) {
                    refresh_timer.stop()
+                   keysList.clear()
                });
 
                setHandler('del:key_not_found', function(val) {
